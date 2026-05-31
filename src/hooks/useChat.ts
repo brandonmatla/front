@@ -21,9 +21,12 @@ export default function useChat() {
 
         setLoading(true);
 
+        const startTime = Date.now();
+
         try {
 
             const response = await askQuestion(question);
+            const duration = Math.max(1, Math.round((Date.now() - startTime) / 1000));
 
             const assistantMessage: Message = {
                 id: Date.now() + 1,
@@ -31,25 +34,27 @@ export default function useChat() {
                 content:
                     typeof response === "string"
                         ? response
-                        : JSON.stringify(response)
+                        : JSON.stringify(response),
+                duration: duration
             };
 
             setMessages(prev => [...prev, assistantMessage]);
 
         } catch(error) {
 
-    console.error(error);
+            console.error(error);
+            const duration = Math.max(1, Math.round((Date.now() - startTime) / 1000));
 
-    setMessages(prev => [
-        ...prev,
-        {
-            id: Date.now(),
-            role: "assistant",
-            content:
-                "Error al consultar la API"
+            setMessages(prev => [
+                ...prev,
+                {
+                    id: Date.now(),
+                    role: "assistant",
+                    content: "Error al consultar la API",
+                    duration: duration
+                }
+            ]);
         }
-    ]);
-}
 
         setLoading(false);
     };
