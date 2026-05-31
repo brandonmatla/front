@@ -19,7 +19,7 @@ export default function Chat({ messages, loading }: Props) {
     }, [messages.length, loading]);
 
     return (
-        <div className="flex-1 overflow-y-auto px-6 py-6 space-y-6 scrollbar-thin scrollbar-thumb-zinc-800 scrollbar-track-transparent">
+        <div className="flex-1 overflow-y-auto px-6 py-6 space-y-6 scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-transparent">
             {messages.map(message => (
                 <Message
                     key={message.id}
@@ -30,4 +30,4 @@ export default function Chat({ messages, loading }: Props) {
             <div ref={messagesEndRef} />
         </div>
     );
-}
+}

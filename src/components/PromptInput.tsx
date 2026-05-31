@@ -36,35 +36,30 @@ export default function PromptInput({ onSend, loading }: Props) {
     };
 
     return (
-        <div className="p-4 bg-gradient-to-t from-[#131314] via-[#131314] to-transparent">
-            <div className="max-w-3xl mx-auto flex flex-col gap-2">
-                <div className="relative flex items-end bg-[#1e1f20] border border-zinc-800 rounded-3xl p-2.5 focus-within:border-zinc-700/80 transition-all shadow-md">
-                    <textarea
-                        ref={textareaRef}
-                        rows={1}
-                        value={question}
-                        onChange={(e) => setQuestion(e.target.value)}
-                        onKeyDown={handleKeyDown}
-                        placeholder="Pregúntame sobre patrones de diseño RAG, bases de datos vectoriales, etc..."
-                        className="flex-1 bg-transparent text-zinc-100 placeholder-zinc-500 outline-none resize-none pl-4 pr-12 py-2.5 text-[15px] leading-relaxed max-h-[200px]"
-                        disabled={loading}
-                    />
+        <div className="flex flex-col gap-2">
+            <div className="relative flex items-end bg-white border border-gray-300 rounded-2xl p-2 focus-within:border-blue-400 focus-within:shadow-sm transition-all">
+                <textarea
+                    ref={textareaRef}
+                    rows={1}
+                    value={question}
+                    onChange={(e) => setQuestion(e.target.value)}
+                    onKeyDown={handleKeyDown}
+                    placeholder="Pregúntame sobre RAG..."
+                    className="flex-1 bg-transparent text-gray-900 placeholder-gray-500 outline-none resize-none pl-4 pr-12 py-2.5 text-[15px] leading-relaxed max-h-[200px]"
+                    disabled={loading}
+                />
 
-                    <button
-                        onClick={handleSend}
-                        disabled={!question.trim() || loading}
-                        className={`absolute right-4 bottom-4.5 w-9 h-9 rounded-full flex items-center justify-center transition-all ${
-                            question.trim() && !loading
-                                ? "bg-white text-black hover:scale-105 active:scale-95 cursor-pointer"
-                                : "bg-zinc-800 text-zinc-600 cursor-not-allowed"
-                        }`}
-                    >
-                        <FaArrowUp size={14} />
-                    </button>
-                </div>
-                <span className="text-[11px] text-zinc-500 text-center select-none">
-                    Asistente RAG de Arquitectura. Las respuestas se generan en base a los documentos técnicos indexados.
-                </span>
+                <button
+                    onClick={handleSend}
+                    disabled={!question.trim() || loading}
+                    className={`absolute right-3 bottom-3 w-8 h-8 rounded-full flex items-center justify-center transition-all ${
+                        question.trim() && !loading
+                            ? "bg-blue-500 text-white hover:bg-blue-600 active:scale-95 cursor-pointer"
+                            : "bg-gray-300 text-gray-600 cursor-not-allowed"
+                    }`}
+                >
+                    <FaArrowUp size={14} />
+                </button>
             </div>
         </div>
     );
